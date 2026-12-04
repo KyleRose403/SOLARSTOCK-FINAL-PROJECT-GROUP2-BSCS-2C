@@ -1,7 +1,7 @@
 import java.util.List;
 
 public class TablePrinter {
-    public static void printProductTable(List<Product> products) {
+    public static void printProductTable(List<ProductFactory> products) {
         if (products == null || products.isEmpty()) {
             System.out.println("No products available.");
             return;
@@ -10,11 +10,11 @@ public class TablePrinter {
         System.out.printf("%-10s %-20s %-15s %-15s %-12s %-10s%n",
                 "ID", "PRODUCT NAME", "CATEGORY", "PRICE", "QUANTITY", "REORDER");
         System.out.println("----------------------------------------------------------------------------------------------------");
-        for (Product product : products) {
+        for (ProductFactory product : products) {
             if (product == null) continue;
             System.out.printf("%-10s %-20s %-15s PHP %-11.2f %-12d %-10d%n",
                     product.getId(), product.getName(), product.getCategory(),
-                    product.getPrice(), product.getQuantity(), product.getReorderLevel());
+                    product.getName(), product.getQuantity(), product.getReorderLevel());
         }
         System.out.println("----------------------------------------------------------------------------------------------------");
     }
